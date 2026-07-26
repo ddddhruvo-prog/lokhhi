@@ -1,0 +1,1769 @@
+/* =====================================================
+   LOKKHI - A Little World
+   Premium Cinematic Website
+   Mobile First
+===================================================== */
+
+/* Google Font Reset */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#060211;
+    --bg2:#130428;
+
+    --purple:#8b5cf6;
+    --pink:#ec4899;
+    --white:#ffffff;
+
+    --glass:rgba(255,255,255,.08);
+    --border:rgba(255,255,255,.15);
+
+    --shadow:0 15px 40px rgba(0,0,0,.45);
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--white);
+
+    font-family:'Poppins',sans-serif;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#0b0418;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+    var(--purple),
+    var(--pink));
+
+    border-radius:50px;
+
+}
+/* ==========================================
+Common Section
+========================================== */
+
+section{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:60px 20px;
+
+    position:relative;
+
+}
+
+.container{
+
+    width:min(1100px,100%);
+
+}
+
+.sectionTag{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:100px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    margin-bottom:20px;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+}
+
+.sectionHeading{
+
+    font-size:clamp(2rem,6vw,3.8rem);
+
+    line-height:1.2;
+
+    margin-bottom:40px;
+
+}
+/* ==========================================
+Galaxy Background
+========================================== */
+
+#galaxyCanvas{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    z-index:-3;
+
+}
+
+#aurora{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-5;
+
+    background:
+
+    radial-gradient(circle at top left,
+    rgba(236,72,153,.15),
+    transparent 35%),
+
+    radial-gradient(circle at top right,
+    rgba(139,92,246,.18),
+    transparent 40%),
+
+    radial-gradient(circle at bottom,
+    rgba(79,70,229,.15),
+    transparent 45%),
+
+    #05010d;
+
+    animation:auroraMove 12s ease-in-out infinite alternate;
+
+}
+
+@keyframes auroraMove{
+
+0%{
+
+transform:scale(1);
+
+filter:hue-rotate(0deg);
+
+}
+
+100%{
+
+transform:scale(1.15);
+
+filter:hue-rotate(40deg);
+
+}
+
+}
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:40px 40px;
+
+    opacity:.25;
+
+    z-index:-4;
+
+    animation:starMove 90s linear infinite;
+
+}
+
+@keyframes starMove{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-500px);
+
+}
+
+}
+/* ==========================================
+Glass Card
+========================================== */
+
+.glass{
+
+    width:min(95%,420px);
+
+    padding:35px 25px;
+
+    border-radius:28px;
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:var(--shadow);
+
+    text-align:center;
+
+}
+
+.glass h1{
+
+    font-size:2.2rem;
+
+    margin:15px 0;
+
+}
+
+.glass p{
+
+    color:#dddddd;
+
+    line-height:1.8;
+
+}
+
+.smallTitle{
+
+    color:#ffb3ec;
+
+    font-size:.9rem;
+
+    letter-spacing:2px;
+
+}
+/* ==========================================
+Buttons
+========================================== */
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    font-family:inherit;
+
+}
+
+#enterWorld,
+#yesBtn,
+#timeBtn{
+
+    width:100%;
+
+    padding:18px;
+
+    border-radius:50px;
+
+    margin-top:25px;
+
+    color:white;
+
+    font-size:17px;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--pink));
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+}
+/* =====================================================
+   LOADING SCREEN
+===================================================== */
+
+#loadingScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(139,92,246,.18),
+    transparent 45%),
+    #05010d;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+    transition:1s ease;
+
+}
+
+.loader{
+
+    width:min(90%,380px);
+
+    text-align:center;
+
+}
+
+.loader h1{
+
+    font-size:3rem;
+
+    letter-spacing:8px;
+
+    margin-bottom:20px;
+
+    text-shadow:
+
+    0 0 12px #8b5cf6,
+
+    0 0 35px #ec4899;
+
+}
+
+#loadingText{
+
+    color:#dddddd;
+
+    margin-bottom:25px;
+
+    line-height:1.8;
+
+}
+
+.loadingBar{
+
+    width:100%;
+
+    height:10px;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+#progressBar{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:50px;
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #8b5cf6,
+    #ec4899,
+    #ffffff);
+
+}
+
+#loadingPercent{
+
+    margin-top:18px;
+
+    font-size:1.3rem;
+
+}
+/* =====================================================
+   WELCOME SCREEN
+===================================================== */
+
+#welcome{
+
+    display:none;
+
+    opacity:0;
+
+    transition:1s;
+
+}
+
+#welcome.active{
+
+    display:flex;
+
+    opacity:1;
+
+}
+
+.glass{
+
+    animation:floatCard 5s ease-in-out infinite;
+
+}
+
+@keyframes floatCard{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+#enterWorld{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+#enterWorld::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.45),
+    transparent);
+
+}
+
+#enterWorld:hover::before{
+
+    left:100%;
+
+    transition:.8s;
+
+}
+
+#enterWorld:hover{
+
+    box-shadow:
+
+    0 0 20px rgba(236,72,153,.7),
+
+    0 0 45px rgba(139,92,246,.6);
+
+}
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width:480px){
+
+    section{
+
+        padding:40px 18px;
+
+    }
+
+    .loader h1{
+
+        font-size:2.2rem;
+
+        letter-spacing:5px;
+
+    }
+
+    .glass{
+
+        padding:28px 20px;
+
+    }
+
+    .glass h1{
+
+        font-size:2rem;
+
+    }
+
+    .glass p{
+
+        font-size:.95rem;
+
+    }
+
+    .sectionHeading{
+
+        font-size:2rem;
+
+    }
+
+}
+/* =====================================================
+   ENVELOPE SECTION
+===================================================== */
+
+#envelopeSection{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.envelopeContainer{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:100%;
+
+    perspective:1200px;
+
+}
+/* =====================================================
+   MOON
+===================================================== */
+
+.moonGlow{
+
+    position:absolute;
+
+    top:60px;
+
+    right:40px;
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(255,255,255,.95),
+    rgba(255,255,255,.2),
+    transparent);
+
+    filter:blur(2px);
+
+    animation:moonFloat 8s ease-in-out infinite;
+
+}
+
+@keyframes moonFloat{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+/* =====================================================
+   ENVELOPE
+===================================================== */
+
+.envelope{
+
+    position:relative;
+
+    width:300px;
+
+    height:200px;
+
+    cursor:pointer;
+
+    transform-style:preserve-3d;
+
+}
+
+.envelopeBody{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #d8b4fe,
+    #ec4899);
+
+    border-radius:12px;
+
+    box-shadow:
+
+    0 25px 50px rgba(0,0,0,.35);
+
+}
+
+.envelopeTop{
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:110px;
+
+    clip-path:polygon(0 0,100% 0,50% 100%);
+
+    background:#f9a8d4;
+
+    transform-origin:top;
+
+    z-index:5;
+
+}
+/* =====================================================
+   LETTER
+===================================================== */
+
+.letter{
+
+    position:absolute;
+
+    left:15px;
+
+    top:20px;
+
+    width:270px;
+
+    height:170px;
+
+    background:white;
+
+    color:#222;
+
+    border-radius:8px;
+
+    padding:20px;
+
+    z-index:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    transition:.8s;
+
+}
+
+.letter h2{
+
+    color:#ec4899;
+
+    margin-bottom:10px;
+
+}
+
+.letter p{
+
+    color:#444;
+
+    line-height:1.6;
+
+}
+/* =====================================================
+   ENVELOPE FLOAT
+===================================================== */
+
+.envelope{
+
+    animation:envelopeFloat 5s ease-in-out infinite;
+
+}
+
+@keyframes envelopeFloat{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+@media (max-width:480px){
+
+.envelope{
+
+width:240px;
+
+height:160px;
+
+}
+
+.envelopeTop{
+
+height:85px;
+
+}
+
+.letter{
+
+width:210px;
+
+height:135px;
+
+left:15px;
+
+}
+
+.moonGlow{
+
+width:80px;
+
+height:80px;
+
+right:20px;
+
+top:30px;
+
+}
+
+}
+/* =====================================================
+   LOVE LETTER
+===================================================== */
+
+#loveLetterSection{
+
+    padding:100px 20px;
+
+}
+
+.paper{
+
+    width:min(100%,700px);
+
+    background:#fffdf8;
+
+    color:#222;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:
+    0 30px 60px rgba(0,0,0,.35);
+
+    transform:rotate(-1deg);
+
+    position:relative;
+
+}
+
+.paper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:10px;
+
+    border:1px dashed rgba(0,0,0,.15);
+
+    border-radius:18px;
+
+}
+
+.paper h2{
+
+    font-family:"Great Vibes",cursive;
+
+    font-size:2.8rem;
+
+    color:#ec4899;
+
+    margin-bottom:25px;
+
+}
+
+#loveLetterText{
+
+    font-size:1rem;
+
+    line-height:2;
+
+    color:#444;
+
+    min-height:250px;
+
+}
+/* =====================================================
+   STORY
+===================================================== */
+
+.storyContainer{
+
+    max-width:750px;
+
+    text-align:center;
+
+}
+
+.storyTag{
+
+    display:inline-block;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.08);
+
+    margin-bottom:20px;
+
+}
+
+.storyContainer h2{
+
+    font-size:clamp(2rem,6vw,3rem);
+
+    margin-bottom:35px;
+
+}
+
+#typedStory{
+
+    font-size:1.1rem;
+
+    line-height:2;
+
+    color:#ddd;
+
+}
+/* =====================================================
+   GALLERY
+===================================================== */
+
+.galleryGrid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+}
+
+.polaroid{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:12px;
+
+    transform:rotate(-2deg);
+
+    transition:.4s;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.35);
+
+}
+
+.polaroid:nth-child(even){
+
+    transform:rotate(2deg);
+
+}
+
+.polaroid:hover{
+
+    transform:scale(1.04) rotate(0deg);
+
+}
+
+.polaroid img{
+
+    width:100%;
+
+    aspect-ratio:1/1;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+}
+
+.polaroid p{
+
+    margin-top:10px;
+
+    color:#333;
+
+    text-align:center;
+
+    font-size:.9rem;
+
+}
+/* =====================================================
+   REASONS
+===================================================== */
+
+.reasonCards{
+
+    display:grid;
+
+    gap:18px;
+
+}
+
+.reasonCard{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(12px);
+
+    padding:22px;
+
+    border-radius:20px;
+
+    font-size:1rem;
+
+    transition:.35s;
+
+}
+
+.reasonCard:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#ec4899;
+
+}
+/* =====================================================
+   MOBILE LAYOUT
+===================================================== */
+
+@media(min-width:768px){
+
+.galleryGrid{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+.reasonCards{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:480px){
+
+.paper{
+
+padding:24px;
+
+}
+
+.paper h2{
+
+font-size:2.2rem;
+
+}
+
+}
+/* =====================================================
+   PROPOSAL
+===================================================== */
+
+#proposalSection{
+
+    text-align:center;
+
+    padding:100px 20px;
+
+}
+
+.proposalContainer{
+
+    width:min(100%,700px);
+
+    padding:45px 30px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.45);
+
+}
+
+.proposalContainer h1{
+
+    font-family:"Great Vibes",cursive;
+
+    font-size:4rem;
+
+    color:#ff8ed8;
+
+    margin-bottom:20px;
+
+}
+
+.proposalContainer h2{
+
+    font-size:1.4rem;
+
+    margin-bottom:15px;
+
+}
+
+.proposalContainer h3{
+
+    font-size:2rem;
+
+    margin-bottom:40px;
+
+}
+
+.proposalButtons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+#yesBtn{
+
+    background:linear-gradient(
+    135deg,
+    #ff2d95,
+    #a855f7);
+
+}
+
+#timeBtn{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+}
+
+#yesBtn:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+
+    0 0 30px rgba(255,45,149,.6);
+
+}
+
+#timeBtn:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+/* =====================================================
+   YES SCREEN
+===================================================== */
+
+#yesSection{
+
+    display:none;
+
+    text-align:center;
+
+}
+
+.yesContainer{
+
+    width:min(95%,700px);
+
+}
+
+.yesContainer h1{
+
+    font-size:5rem;
+
+    animation:heartbeat 1.2s infinite;
+
+}
+
+.yesContainer h2{
+
+    font-size:2rem;
+
+    margin:25px 0;
+
+}
+
+.yesContainer p{
+
+    color:#dddddd;
+
+    font-size:1.1rem;
+
+}
+
+@keyframes heartbeat{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.15);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+/* =====================================================
+   TIME SCREEN
+===================================================== */
+
+#timeSection{
+
+    display:none;
+
+    text-align:center;
+
+}
+
+.timeContainer{
+
+    width:min(95%,650px);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+}
+
+.timeContainer h2{
+
+    color:#ff8ed8;
+
+    margin-bottom:25px;
+
+}
+
+.timeContainer p{
+
+    color:#ddd;
+
+    line-height:2;
+
+}
+/* =====================================================
+   HEART DIVIDER
+===================================================== */
+
+#heartDivider{
+
+    min-height:40vh;
+
+}
+
+.heartContainer{
+
+    text-align:center;
+
+}
+
+.heartContainer i{
+
+    font-size:4rem;
+
+    color:#ff5cb8;
+
+    animation:heartbeat 1.5s infinite;
+
+}
+
+.heartContainer p{
+
+    margin-top:20px;
+
+    color:#cccccc;
+
+}
+/* =====================================================
+   FADE
+===================================================== */
+
+.fadeUp{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:1s;
+
+}
+
+.fadeUp.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+/* =====================================================
+   FINAL MOBILE
+===================================================== */
+
+@media (min-width:768px){
+
+.proposalButtons{
+
+flex-direction:row;
+
+justify-content:center;
+
+}
+
+#yesBtn,
+#timeBtn{
+
+width:220px;
+
+}
+
+.proposalContainer{
+
+padding:70px;
+
+}
+
+}
+/* =====================================================
+   Mouse Glow
+===================================================== */
+
+#mouseGlow{
+
+    position:fixed;
+
+    width:200px;
+
+    height:200px;
+
+    border-radius:50%;
+
+    background:radial-gradient(
+
+        rgba(236,72,153,.22),
+
+        transparent 70%
+
+    );
+
+    filter:blur(40px);
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+/* =====================================================
+   Ripple
+===================================================== */
+
+.ripple{
+
+    position:absolute;
+
+    width:20px;
+
+    height:20px;
+
+    border-radius:50%;
+
+    transform:translate(-50%,-50%);
+
+    border:2px solid rgba(255,255,255,.8);
+
+    animation:ripple .8s ease-out forwards;
+
+    pointer-events:none;
+
+}
+
+@keyframes ripple{
+
+0%{
+
+transform:translate(-50%,-50%) scale(0);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translate(-50%,-50%) scale(10);
+
+opacity:0;
+
+}
+
+}
+/* =====================================================
+   FINAL ENVELOPE ANIMATION
+===================================================== */
+
+.envelope{
+
+    transition:1s ease;
+
+    transform-style:preserve-3d;
+
+}
+
+.envelope.open .envelopeTop{
+
+    transform:rotateX(180deg);
+
+}
+
+.envelope.open .letter{
+
+    transform:translateY(-150px);
+
+}
+
+.envelopeTop{
+
+    transition:1s ease;
+
+    backface-visibility:hidden;
+
+}
+
+.letter{
+
+    transition:1s ease;
+
+}
+
+.envelope:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.02);
+
+}
+/* =====================================================
+   STORY FINAL
+===================================================== */
+
+#storySection{
+
+    padding:100px 25px;
+
+}
+
+.storyContainer{
+
+    width:min(100%,800px);
+
+    margin:auto;
+
+    text-align:left;
+
+}
+
+.storyContainer h2{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    line-height:1.4;
+
+}
+
+#typedStory{
+
+    font-size:1.15rem;
+
+    line-height:2.2;
+
+    color:#ececec;
+
+    min-height:280px;
+
+    white-space:normal;
+}
+
+.storyNext{
+
+    display:none;
+
+    margin:50px auto 0;
+
+    padding:16px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:linear-gradient(135deg,#8b5cf6,#ec4899);
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+}
+#letterNext{
+
+    display:none;
+
+    margin-top:40px;
+
+}
+/* =====================================================
+   PREMIUM GALLERY
+===================================================== */
+
+.galleryGrid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+    margin-top:50px;
+
+}
+
+.polaroid{
+
+    background:#fff;
+
+    padding:14px;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:.45s;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+}
+
+.polaroid img{
+
+    width:100%;
+
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    transition:.5s;
+
+}
+
+.polaroid p{
+
+    margin-top:12px;
+
+    color:#333;
+
+    font-weight:600;
+
+    text-align:center;
+
+}
+
+.polaroid:hover{
+
+    transform:translateY(-12px) rotate(1deg);
+
+    box-shadow:
+
+    0 25px 60px rgba(236,72,153,.35);
+
+}
+
+.polaroid:hover img{
+
+    transform:scale(1.05);
+
+}
+/* =====================================================
+   LIGHTBOX
+===================================================== */
+
+#lightbox{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.92);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999999;
+
+    backdrop-filter:blur(10px);
+
+}
+
+#lightbox img{
+
+    max-width:92%;
+
+    max-height:88vh;
+
+    border-radius:18px;
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.5);
+
+    animation:zoomImage .35s ease;
+
+}
+
+#closeLightbox{
+
+    position:absolute;
+
+    top:25px;
+
+    right:30px;
+
+    color:white;
+
+    font-size:45px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+}
+
+@keyframes zoomImage{
+
+    from{
+
+        transform:scale(.7);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+/* MUSIC BUTTON */
+
+#musicToggle{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+width:60px;
+
+height:60px;
+
+border:none;
+
+border-radius:50%;
+
+background:linear-gradient(135deg,#8b5cf6,#ec4899);
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+
+z-index:999999;
+
+box-shadow:0 0 30px rgba(236,72,153,.5);
+
+transition:.35s;
+
+}
+
+#musicToggle:hover{
+
+transform:scale(1.12) rotate(10deg);
+
+}
+.cursorGlow{
+
+position:fixed;
+
+width:250px;
+
+height:250px;
+
+background:radial-gradient(circle,#ec489955 0%,transparent 70%);
+
+pointer-events:none;
+
+border-radius:50%;
+
+transform:translate(-50%,-50%);
+
+z-index:-1;
+
+filter:blur(35px);
+
+}

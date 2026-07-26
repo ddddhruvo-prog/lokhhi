@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>LOKKHI • A Little World ❤️</title>
+
+    <meta name="theme-color" content="#0b0617">
+
+    <meta name="description"
+          content="A Little World made only for Lokkhi">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- AOS -->
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<!--=========================
+Galaxy Background
+==========================-->
+
+<div id="aurora"></div>
+
+<div id="stars"></div>
+
+<canvas id="galaxyCanvas"></canvas>
+
+<!--=========================
+Loading Screen
+==========================-->
+
+<section id="loadingScreen">
+
+    <div class="loader">
+
+        <h1>LOKKHI</h1>
+
+        <p id="loadingText">
+
+            Initializing Love Portal...
+
+        </p>
+
+        <div class="loadingBar">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <h2 id="loadingPercent">
+
+            0%
+
+        </h2>
+
+    </div>
+
+</section>
+
+<!--=========================
+Welcome
+==========================-->
+
+<section id="welcome">
+
+    <div class="glass">
+
+        <span class="smallTitle">
+
+            🌸 Welcome 🌸
+
+        </span>
+
+        <h1>
+
+            Hi Lokkhi
+
+        </h1>
+
+        <p>
+
+            QR scan korar jonno dhonnobad.
+
+            <br><br>
+
+            This little world
+            was made only for you.
+
+        </p>
+
+        <button id="enterWorld">
+
+            Enter My World ❤️
+
+        </button>
+
+    </div>
+
+</section>
+<!-- ==========================================
+ENVELOPE SECTION
+========================================== -->
+
+<section id="envelopeSection">
+
+    <div class="moonGlow"></div>
+
+    <div class="floatingStars">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <div class="envelopeContainer">
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelopeTop"></div>
+
+            <div class="envelopeBody"></div>
+
+            <div class="letter">
+
+                <h2>For Lokkhi ❤️</h2>
+
+                <p>
+
+                    I made a little world...
+                    just for you.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+STORY SECTION
+========================================== -->
+
+<section id="storySection">
+
+    <div class="storyContainer">
+
+        <span class="storyTag">
+            OUR STORY
+        </span>
+
+        <h2>
+
+            Every story begins
+            with a small moment...
+
+        </h2>
+
+        <div id="typedStory"></div>
+
+        <button class="storyNext" id="storyNext">
+            Continue ❤️
+        </button>
+
+    </div>
+
+</section>
+<!-- ==========================================
+LOVE LETTER
+========================================== -->
+
+<section id="loveLetterSection">
+
+    <div class="paper">
+
+        <h2>
+            Dear Lokkhi 🌸
+        </h2>
+
+        <div id="loveLetterText"></div>
+
+        <button id="letterNext" class="storyNext">
+            Continue ↓
+        </button>
+
+    </div>
+
+</section>
+<!-- ==========================================
+PHOTO GALLERY
+========================================== -->
+
+<section id="gallerySection">
+
+    <div class="container">
+
+        <span class="sectionTag">
+            OUR MEMORIES
+        </span>
+
+        <h2 class="sectionHeading">
+
+            Every Smile Has
+            A Memory ❤️
+
+        </h2>
+
+        <div class="galleryGrid">
+
+            <div class="polaroid">
+                <img src="assets/images/gallery1.jpg" alt="Memory 1">
+                <p>One Beautiful Smile 🌸</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="assets/images/gallery2.jpg" alt="Memory 2">
+                <p>A Moment I'll Never Forget ✨</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="assets/images/gallery3.jpg" alt="Memory 3">
+                <p>Always Special 💜</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="assets/images/gallery4.jpg" alt="Memory 4">
+                <p>My Favorite View ❤️</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="assets/images/gallery5.jpg" alt="Memory 5">
+                <p>Forever Beautiful 🌷</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="assets/images/gallery6.jpg" alt="Memory 6">
+                <p>Every Picture Tells A Story 📸</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+REASONS SECTION
+========================================== -->
+
+<section id="reasonsSection">
+
+    <div class="container">
+
+        <span class="sectionTag">
+            WHY YOU?
+        </span>
+
+        <h2 class="sectionHeading">
+
+            Little Things
+            I Love About You ❤️
+
+        </h2>
+
+        <div class="reasonCards">
+
+            <div class="reasonCard">
+                😊 Your Beautiful Smile
+            </div>
+
+            <div class="reasonCard">
+                ✨ Your Sparkling Eyes
+            </div>
+
+            <div class="reasonCard">
+                💃 The Way You Dance
+            </div>
+
+            <div class="reasonCard">
+                🌸 Your Caring Nature
+            </div>
+
+            <div class="reasonCard">
+                😂 Your Cute Anger
+            </div>
+
+            <div class="reasonCard">
+                💖 The Happiness I Feel Around You
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+HEART DIVIDER
+========================================== -->
+
+<section id="heartDivider">
+
+    <div class="heartContainer">
+
+        <i class="fas fa-heart"></i>
+
+        <p>
+
+            Every journey has a destination...
+
+        </p>
+
+    </div>
+
+</section>
+<!-- ==========================================
+FINAL PROPOSAL
+========================================== -->
+
+<section id="proposalSection">
+
+    <div class="proposalContainer">
+
+        <span class="sectionTag">
+            FINAL QUESTION
+        </span>
+
+        <h1>
+
+            Lokkhi...
+
+        </h1>
+
+        <h2>
+
+            Aj ekta proshno korte chai...
+
+        </h2>
+
+        <h3>
+
+            Tumi ki amar hobe? ❤️
+
+        </h3>
+
+        <div class="proposalButtons">
+
+            <button id="yesBtn">
+
+                YES ❤️
+
+            </button>
+
+            <button id="timeBtn">
+
+                Need More Time 🤍
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+YES SCREEN
+========================================== -->
+
+<section id="yesSection">
+
+    <div class="yesContainer">
+
+        <h1>
+
+            ❤️
+
+        </h1>
+
+        <h2>
+
+            You just made your haramjada
+            the happiest person alive.
+
+        </h2>
+
+        <p>
+
+            Thank you for saying YES Lokkhi.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+NEED MORE TIME
+========================================== -->
+
+<section id="timeSection">
+
+    <div class="timeContainer">
+
+        <h2>
+
+            That's completely okay ❤️
+
+        </h2>
+
+        <p>
+
+            Take all the time you need.
+
+        </p>
+
+        <p>
+
+            Some feelings are worth waiting for.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+BACKGROUND MUSIC
+========================================== -->
+
+<audio
+id="bgMusic"
+loop>
+
+<source
+src="assets/music/background.mp3"
+type="audio/mpeg">
+
+</audio>
+
+
+
+<!-- ==========================================
+LIBRARIES
+========================================== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script src="script.js"></script>
+<!-- ==========================================
+LIGHTBOX
+========================================== -->
+
+<div id="lightbox">
+
+    <span id="closeLightbox">&times;</span>
+
+    <img id="lightboxImage" src="" alt="">
+
+</div>
+<button id="musicToggle">
+    <i class="fas fa-music"></i>
+</button>
+</body>
+
+</html>
